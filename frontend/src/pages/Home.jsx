@@ -10,7 +10,7 @@ function Home() {
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        const response = await axios.get("http://localhost:5000/api/stats");
+        const response = await axios.get(`${import.meta.env.VITE_API_URL}/api/stats`);
         setStats(response.data.data);
       } catch (err) {
         console.error("Failed to fetch stats:", err);

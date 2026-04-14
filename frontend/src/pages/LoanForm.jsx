@@ -242,8 +242,7 @@ function LoanForm() {
         repayment_history_score: Number(formData.repayment_history_score)
       };
 
-      const response = await axios.post("http://localhost:5000/api/predict", payload);
-
+      const response =await axios.post(`${import.meta.env.VITE_API_URL}/api/predict`, payload);
       navigate("/result", {
         state: response.data.data
       });
