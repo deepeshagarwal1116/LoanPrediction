@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "../App.css";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
@@ -23,6 +24,7 @@ function LoanForm() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [fieldErrors, setFieldErrors] = useState({});
+  const [focusedField, setFocusedField] = useState("");
   const hasErrors = Object.values(fieldErrors).some((err) => err !== "");
   const validateField = (name, value) => {
     let error = "";
@@ -123,6 +125,13 @@ function LoanForm() {
       ...prev,
       [name]: validationError
     }));
+  };
+
+  const handleFocus = (e) => {
+    setFocusedField(e.target.name);
+  };
+  const handleBlur = () => {
+    setFocusedField("");
   };
 
   const handleFillSample = () => {
@@ -273,7 +282,18 @@ function LoanForm() {
               placeholder="Enter applicant age"
               value={formData.age}
               onChange={handleChange}
+              onFocus={handleFocus}
+              onBlur={handleBlur}
               required
+              className={
+                focusedField === "age"
+                  ? "input-animated focused "
+                  : fieldErrors.age
+                  ? "input-animated invalid"
+                  : formData.age !== ""
+                  ? "input-animated valid"
+                  : "input-animated"
+              }
             />
             {fieldErrors.age && <p className="error-text">{fieldErrors.age}</p>}
           </div>
@@ -286,7 +306,18 @@ function LoanForm() {
               placeholder="Enter annual income"
               value={formData.annual_income}
               onChange={handleChange}
+              onFocus={handleFocus}
+              onBlur={handleBlur}
               required
+              className={
+                focusedField === "annual_income"
+                  ? "input-animated focused "
+                  : fieldErrors.annual_income
+                  ? "input-animated invalid"
+                  : formData.annual_income !== ""
+                  ? "input-animated valid"
+                  : "input-animated"
+              }
             />
             {fieldErrors.annual_income && (
               <p className="error-text">{fieldErrors.annual_income}</p>
@@ -301,7 +332,18 @@ function LoanForm() {
               placeholder="Enter monthly expenses"
               value={formData.monthly_expenses}
               onChange={handleChange}
+              onFocus={handleFocus}
+              onBlur={handleBlur}
               required
+              className={
+                focusedField === "monthly_expenses"
+                  ? "input-animated focused "
+                  : fieldErrors.monthly_expenses
+                  ? "input-animated invalid"
+                  : formData.monthly_expenses !== ""
+                  ? "input-animated valid"
+                  : "input-animated"
+              }
             />
             {fieldErrors.monthly_expenses && (
               <p className="error-text">{fieldErrors.monthly_expenses}</p>
@@ -316,7 +358,18 @@ function LoanForm() {
               placeholder="Enter years of employment"
               value={formData.employment_years}
               onChange={handleChange}
+              onFocus={handleFocus}
+              onBlur={handleBlur}
               required
+              className={
+                focusedField === "employment_years"
+                  ? "input-animated focused "
+                  : fieldErrors.employment_years
+                  ? "input-animated invalid"
+                  : formData.employment_years !== ""
+                  ? "input-animated valid"
+                  : "input-animated"
+              }
             />
             {fieldErrors.employment_years && (
               <p className="error-text">{fieldErrors.employment_years}</p>
@@ -329,7 +382,14 @@ function LoanForm() {
               name="employment_type"
               value={formData.employment_type}
               onChange={handleChange}
+              onFocus={handleFocus}
+              onBlur={handleBlur}
               required
+              className={
+                focusedField === "employment_type"
+                  ? "input-animated focused"
+                  : "input-animated"
+              }
             >
               <option value="salaried">Salaried</option>
               <option value="self-employed">Self-employed</option>
@@ -345,7 +405,18 @@ function LoanForm() {
               placeholder="Enter credit score"
               value={formData.credit_score}
               onChange={handleChange}
+              onFocus={handleFocus}
+              onBlur={handleBlur}
               required
+              className={
+                focusedField === "credit_score"
+                  ? "input-animated focused "
+                  : fieldErrors.credit_score
+                  ? "input-animated invalid"
+                  : formData.credit_score !== ""
+                  ? "input-animated valid"
+                  : "input-animated"
+              }
             />
             {fieldErrors.credit_score && (
               <p className="error-text">{fieldErrors.credit_score}</p>
@@ -360,7 +431,18 @@ function LoanForm() {
               placeholder="Enter existing debt"
               value={formData.existing_debt}
               onChange={handleChange}
+              onFocus={handleFocus}
+              onBlur={handleBlur}
               required
+              className={
+                focusedField === "existing_debt"
+                  ? "input-animated focused "
+                  : fieldErrors.existing_debt
+                  ? "input-animated invalid"
+                  : formData.existing_debt !== ""
+                  ? "input-animated valid"
+                  : "input-animated"
+              }
             />
             {fieldErrors.existing_debt && (
               <p className="error-text">{fieldErrors.existing_debt}</p>
@@ -375,7 +457,18 @@ function LoanForm() {
               placeholder="Enter loan term"
               value={formData.loan_term_years}
               onChange={handleChange}
+              onFocus={handleFocus}
+              onBlur={handleBlur}
               required
+              className={
+                focusedField === "loan_term_years"
+                  ? "input-animated focused "
+                  : fieldErrors.loan_term_years
+                  ? "input-animated invalid"
+                  : formData.loan_term_years !== ""
+                  ? "input-animated valid"
+                  : "input-animated"
+              }
             />
             {fieldErrors.loan_term_years && (
               <p className="error-text">{fieldErrors.loan_term_years}</p>
@@ -390,7 +483,18 @@ function LoanForm() {
               placeholder="Enter property value"
               value={formData.property_value}
               onChange={handleChange}
+              onFocus={handleFocus}
+              onBlur={handleBlur}
               required
+              className={
+                focusedField === "property_value"
+                  ? "input-animated focused "
+                  : fieldErrors.property_value
+                  ? "input-animated invalid"
+                  : formData.property_value !== ""
+                  ? "input-animated valid"
+                  : "input-animated"
+              }
             />
             {fieldErrors.property_value && (
               <p className="error-text">{fieldErrors.property_value}</p>
@@ -405,7 +509,18 @@ function LoanForm() {
               placeholder="Enter requested loan amount"
               value={formData.requested_loan_amount}
               onChange={handleChange}
+              onFocus={handleFocus}
+              onBlur={handleBlur}
               required
+              className={
+                focusedField === "requested_loan_amount"
+                  ? "input-animated focused "
+                  : fieldErrors.requested_loan_amount
+                  ? "input-animated invalid"
+                  : formData.requested_loan_amount !== ""
+                  ? "input-animated valid"
+                  : "input-animated"
+              }
             />
             {fieldErrors.requested_loan_amount && (
               <p className="error-text">{fieldErrors.requested_loan_amount}</p>
@@ -420,7 +535,18 @@ function LoanForm() {
               placeholder="Enter repayment history score"
               value={formData.repayment_history_score}
               onChange={handleChange}
+              onFocus={handleFocus}
+              onBlur={handleBlur}
               required
+              className={
+                focusedField === "repayment_history_score"
+                  ? "input-animated focused "
+                  : fieldErrors.repayment_history_score
+                  ? "input-animated invalid"
+                  : formData.repayment_history_score !== ""
+                  ? "input-animated valid"
+                  : "input-animated"
+              }
             />
             {fieldErrors.repayment_history_score && (
               <p className="error-text">{fieldErrors.repayment_history_score}</p>
@@ -469,6 +595,11 @@ function LoanForm() {
         </form>
 
         {error && <div className="status-box status-error">{error}</div>}
+        {loading && (
+          <div className="loading-overlay">
+            <div className="spinner"></div>
+          </div>
+        )}
       </div>
     </div>
   );
